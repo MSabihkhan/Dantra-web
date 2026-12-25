@@ -3,7 +3,7 @@ export const site = {
   /** Change it here and it changes everywhere. */
   name: 'Dantra',
   /** Your real address, for example 'https://dantra.pk'. Empty = search engines are told to stay away. */
-  url: '',
+  url: 'https://dantra-delta.vercel.app',
   /** Digits only, with country code, for example '923001234567'. */
   whatsapp: '',
   email: '',
