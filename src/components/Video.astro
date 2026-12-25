@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets'
+import poster from '../assets/today.png'
+import { site } from '../site'
+---
+<section id="video" class="wrap video">
+  <h2>See a full clinic day</h2>
+  <div class="player" data-loom={site.loom.id}>
+    <Image src={poster} alt="" widths={[640, 1024, 1600]} sizes="(min-width: 1180px) 1100px, 94vw" />
+    <button type="button" class="btn lime"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Play the video</button>
+  </div>
+</section>
+<script>
+  // Loom loads only after a click, so the page stays fast.
+  const player = document.querySelector<HTMLElement>('.player')!
+  player.querySelector('button')!.addEventListener('click', () => {
+    const frame = document.createElement('iframe')
+    frame.src = `https://www.loom.com/embed/${player.dataset.loom}?autoplay=1&hide_owner=true&hide_share=true`
+    frame.title = 'Product video'
+    frame.allow = 'autoplay; fullscreen'
+    frame.allowFullscreen = true
+    player.replaceChildren(frame)
+    frame.focus()
+  })
+</script>

@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets'
+import clash from '../assets/clash.png'
+import money from '../assets/money.png'
+import moneyPhone from '../assets/money-phone.png'
+import patientTimes from '../assets/patient-times.png'
+import patientVisit from '../assets/patient-visit.png'
+import teeth from '../assets/teeth.png'
+import today from '../assets/today.png'
+import todayPhone from '../assets/today-phone.png'
+import Layout from '../components/Layout.astro'
+import Phone from '../components/Phone.astro'
+import Video from '../components/Video.astro'
+import { contactLink, faqs, site } from '../site'
+
+const more = [
+  ['Walk-ins', 'Add someone who just came through the door in a few taps.'],
+  ['Follow-up calls', 'A list of who to call today, after treatment or for a regular checkup.'],
+  ['X-rays and photos', 'Kept in the patient file, next to their visits.'],
+  ['Medical alerts', 'Diabetes, allergies and blood pressure show beside the name.'],
+  ['Expenses and profit', 'Write down lab, rent and materials. See each month at a glance.'],
+  ['More than one branch', 'Each branch has its own chairs, hours and cash drawer.'],
+]
+---
+<Layout>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{site.name}</a>
+    <nav aria-label="Main">
+      {site.loom.id && <a href="#video">Video</a>}
+      <a href="#features">Features</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn small" href={contactLink}>Book a demo</a>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero">
+      <div class="lead">
+        <h1>Dental clinic software that won't <span class="keep">double-book</span> a&nbsp;chair</h1>
+        <div>
+          <p>Appointments, treatments and payments in one place. Made for clinics in Pakistan, on the phone or computer you already have.</p>
+          <div class="actions">
+            <a class="btn" href={contactLink}>Book a demo</a>
+            <a class="btn plain" href={site.loom.id ? '#video' : '#features'}>{site.loom.id ? 'Watch the video' : 'See how it works'}</a>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <Image class="screen" src={today} alt="Today screen: visits laid out by chair and time, with three patients to remind for tomorrow" widths={[640, 960, 1280, 1920, 2560]} sizes="(min-width: 1180px) 1040px, 92vw" loading="eager" fetchpriority="high" />
+        <Phone src={todayPhone} alt="The same day shown as a list on a phone" class="over" eager />
+      </div>
+    </section>
+
+    {site.loom.id && <Video />}
+
+    <div id="features">
+      <section class="wrap row">
+        <div class="text">
+          <h2>Two patients at <span class="keep">6 o'clock?</span> It says no.</h2>
+          <p>A chair or a patient can never be booked twice for the same time. If the dentist is busy, you see it straight away, with the next free times ready to tap.</p>
+          <p>Real emergency? Book it anyway and write why. The reason is saved.</p>
+        </div>
+        <Phone src={clash} alt="Booking screen saying the dentist is already busy, with the next free times below" />
+      </section>
+
+      <section class="wrap row flip">
+        <div class="text">
+          <h2>Patients move their own visit</h2>
+          <p>Send each patient a private link on WhatsApp. No app, no password. They see only the times that are really free and pick one.</p>
+          <p>You set the limit. For example, no changes in the last 24 hours before a visit. Or make them ask first, and your desk says yes or no.</p>
+        </div>
+        <div class="pair">
+          <Phone src={patientVisit} alt="Patient page showing the next visit with buttons to move or cancel it" />
+          <Phone src={patientTimes} alt="Patient page showing the free times for each day" />
+        </div>
+      </section>
+
+      <section class="wrap money">
+        <div class="text">
+          <h2>Know where every rupee went</h2>
+          <p>Take payment in parts, by cash, card, bank or mobile wallet. See who still owes you without opening a register.</p>
+        </div>
+        <Image class="screen" src={money} alt="Money screen: today's payments, expenses and what is left after expenses" widths={[640, 960, 1280, 1920]} sizes="(min-width: 1180px) 1100px, 92vw" />
+        <Phone src={moneyPhone} alt="Money screen on a phone: today's payments and what is left after expenses" class="small-only" />
+        <ul class="points">
+          <li><strong>Payments can't be deleted.</strong> A mistake is cancelled with a reason, and everyone can still see it happened.</li>
+          <li><strong>Count the drawer at closing.</strong> You see at once if the cash is short.</li>
+        </ul>
+      </section>
+
+      <section class="wrap row">
+        <div class="text">
+          <h2>Checkup first, then the plan</h2>
+          <p>Every patient follows the same clear path, so nobody loses track between visits.</p>
+          <ol class="path">
+            <li><strong>Checkup.</strong> The dentist taps a tooth and notes what they found.</li>
+            <li><strong>Plan.</strong> Treatments are added with a price and number of visits.</li>
+            <li><strong>Visits.</strong> The desk books each one. One visit can cover several treatments.</li>
+            <li><strong>Follow-up.</strong> The patient shows up on your call list when it is time.</li>
+          </ol>
+        </div>
+        <Phone src={teeth} alt="Tooth chart on a phone, with a button for each tooth" />
+      </section>
+
+      <section class="wrap more">
+        <h2>The rest of the clinic, too</h2>
+        <dl>
+          {more.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+        </dl>
+      </section>
+    </div>
+
+    <section id="questions" class="wrap faq">
+      <h2>Questions clinics ask</h2>
+      <div>
+        {faqs.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </section>
+
+    <section id="demo" class="wrap">
+      <div class="end">
+        <h2>Try it in your clinic</h2>
+        <div>
+          <p>We are starting with a small group of clinics. We show you the system, set it up with your dentists, hours and prices, and listen to what you need.</p>
+          <a class="btn lime" href={contactLink}>{site.whatsapp ? 'Message us on WhatsApp' : 'Book a demo'}</a>
+          {import.meta.env.DEV && contactLink === '#demo' && <p><b>Only you see this:</b> add your WhatsApp number or email in src/site.ts.</p>}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>{site.name}, dental clinic software for Pakistan</span>
+    <span>Names in the pictures are made up.</span>
+  </footer>
+</Layout>

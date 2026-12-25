@@ -1,0 +1,45 @@
+---
+import '../styles.css'
+import { faqs, ready, site } from '../site'
+interface Props { title?: string; index?: boolean }
+const { title = `${site.title} | ${site.name}`, index = true } = Astro.props
+const home = site.url ? new URL('/', site.url).href : undefined
+const picture = home && new URL('/og.png', home).href
+const schema = home && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${home}#org`, name: site.name, url: home, logo: new URL('/favicon.svg', home).href, areaServed: 'PK', ...(site.email && { email: site.email }), ...(site.whatsapp && { telephone: `+${site.whatsapp}` }) },
+    { '@type': 'WebSite', '@id': `${home}#site`, name: site.name, url: home, inLanguage: 'en-PK', publisher: { '@id': `${home}#org` } },
+    { '@type': 'SoftwareApplication', name: site.name, description: site.description, url: home, image: picture, applicationCategory: 'BusinessApplication', operatingSystem: 'Any, in a web browser', publisher: { '@id': `${home}#org` } },
+    { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ...(site.loom.id ? [{ '@type': 'VideoObject', name: `${site.name}: a full clinic day`, description: site.description, thumbnailUrl: picture, uploadDate: site.loom.uploaded, embedUrl: `https://www.loom.com/embed/${site.loom.id}` }] : []),
+  ],
+}
+---
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    {!(ready && index) && <meta name="robots" content="noindex" />}
+    {home && index && <link rel="canonical" href={home} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fafbf7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    {home && <meta property="og:url" content={home} />}
+    {picture && <meta property="og:image" content={picture} />}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, dental clinic software`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && index && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body><slot /></body>
+</html>
