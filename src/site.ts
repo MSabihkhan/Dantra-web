@@ -1,8 +1,8 @@
 /** Everything you will want to change is in this file. */
 export const site = {
-  /** Working name. Change it here and it changes everywhere. */
-  name: 'Daant Desk',
-  /** Your real address, for example 'https://daantdesk.pk'. Empty = search engines are told to stay away. */
+  /** Change it here and it changes everywhere. */
+  name: 'Dantra',
+  /** Your real address, for example 'https://dantra.pk'. Empty = search engines are told to stay away. */
   url: '',
   /** Digits only, with country code, for example '923001234567'. */
   whatsapp: '',

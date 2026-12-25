@@ -11,7 +11,7 @@ npm run dev
 
 ## Before it goes live
 Everything is in `src/site.ts`:
-1. `name`: "Daant Desk" is only a working name.
+1. `name`: Dantra.
 2. `url`: the real address.
 3. `whatsapp` or `email`: where the "Book a demo" buttons go.
 
