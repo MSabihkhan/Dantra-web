@@ -6,35 +6,16 @@ import moneyPhone from '../assets/money-phone.png'
 import patientTimes from '../assets/patient-times.png'
 import patientVisit from '../assets/patient-visit.png'
 import teeth from '../assets/teeth.png'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
 import Layout from '../components/Layout.astro'
 import LiveCalendar from '../components/LiveCalendar.astro'
 import Phone from '../components/Phone.astro'
 import Video from '../components/Video.astro'
-import { contactLink, faqs, site } from '../site'
-
-const more = [
-  ['Walk-ins', 'Add someone who just came through the door in a few taps.'],
-  ['Follow-up calls', 'A list of who to call today, after treatment or for a regular checkup.'],
-  ['X-rays and photos', 'Kept in the patient file, next to their visits.'],
-  ['Medical alerts', 'Diabetes, allergies and blood pressure show beside the name.'],
-  ['Expenses and profit', 'Write down lab, rent and materials. See each month at a glance.'],
-  ['More than one branch', 'Each branch has its own chairs, hours and cash drawer.'],
-]
+import { contactLink, faqs, more, price, signupLink, site } from '../site'
 ---
 <Layout>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap top">
-    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{site.name}</a>
-    <nav aria-label="Main">
-      <a href="#video">Video</a>
-      <a href="#features">Features</a>
-      <a href="#questions">Questions</a>
-    </nav>
-    <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.5A8.3 8.3 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z" /><g class="sun"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></svg>
-    </button>
-    <a class="btn small" href={contactLink}>Book a demo</a>
-  </header>
+  <Header />
 
   <main id="main">
     <section class="wrap hero">
@@ -42,9 +23,10 @@ const more = [
         <h1>Dental clinic software that won't <span class="keep">double-book</span> a&nbsp;chair</h1>
         <p>Appointments, treatments and payments in one place. Made for clinics in Pakistan, on the phone or computer you already have.</p>
         <div class="actions">
-          <a class="btn" href={contactLink}>Book a demo</a>
-          <a class="btn plain" href="#video">Watch the video</a>
+          <a class="btn" href={signupLink}>Start free</a>
+          <a class="btn plain" href={contactLink}>Book a demo</a>
         </div>
+        <p class="fine">First month free, then <a href="/pricing">{price} a month</a>.</p>
       </div>
       <LiveCalendar />
     </section>
@@ -120,29 +102,15 @@ const more = [
         <h2>Try it in your clinic</h2>
         <div>
           <p>We are starting with a small group of clinics. We show you the system, set it up with your dentists, hours and prices, and listen to what you need.</p>
-          <a class="btn lime" href={contactLink}>{site.whatsapp ? 'Message us on WhatsApp' : 'Book a demo'}</a>
+          <div class="actions">
+            <a class="btn lime" href={signupLink}>Start free</a>
+            <a class="btn ghost" href={contactLink}>{site.whatsapp ? 'Message us on WhatsApp' : 'Book a demo'}</a>
+          </div>
           {import.meta.env.DEV && contactLink === '#demo' && <p><b>Only you see this:</b> add your WhatsApp number or email in src/site.ts.</p>}
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap foot">
-    <span>{site.name}, dental clinic software for Pakistan</span>
-    <span>Names in the pictures are made up.</span>
-  </footer>
+  <Footer />
 </Layout>
-<script>
-  const button = document.querySelector('.theme')!
-  const show = () => button.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')))
-  show()
-  button.addEventListener('click', () => {
-    const dark = document.documentElement.classList.toggle('dark')
-    try {
-      localStorage.setItem('theme', dark ? 'dark' : 'light')
-    } catch {
-      // Storage is blocked: the choice lasts until the page is closed.
-    }
-    show()
-  })
-</script>

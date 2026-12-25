@@ -14,6 +14,7 @@ Everything is in `src/site.ts`:
 1. `name`: Dantra.
 2. `url`: the real address.
 3. `whatsapp` or `email`: where the "Book a demo" buttons go.
+4. `app`: the app's address, for the "Start free" and "Sign in" links. `price`: rupees a month, shown on `/pricing`.
 
 Until 2 and 3 are filled in, the page tells search engines not to list it.
 

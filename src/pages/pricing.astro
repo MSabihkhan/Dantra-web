@@ -1,0 +1,54 @@
+---
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Layout from '../components/Layout.astro'
+import { contactLink, more, price, priceFaqs, signupLink, site } from '../site'
+
+const all = [
+  ['Appointments', 'A chair or a patient can never be booked twice for the same time.'],
+  ['Patient links', 'Patients move or cancel their own visit from a private link.'],
+  ['Payments', 'Take money in parts, and see who still owes you.'],
+  ['Tooth chart and plans', 'Checkup, treatment plan and prices for every patient.'],
+  ...more,
+]
+---
+<Layout
+  title={`Pricing: first month free, then ${price} a month | ${site.name}`}
+  description={`${site.name} dental clinic software costs ${price} a month for a clinic in Pakistan. The first month is free, with no card needed.`}
+  path="/pricing"
+  questions={priceFaqs}
+>
+  <Header />
+  <main id="main">
+    <section class="wrap price">
+      <div class="lead">
+        <h1>One price for your whole clinic</h1>
+        <p>Use everything free for the first month. Stay only if it helps.</p>
+        <div class="actions">
+          <a class="btn" href={signupLink}>Start free</a>
+          <a class="btn plain" href={contactLink}>Book a demo</a>
+        </div>
+        <p class="fine">No card needed.</p>
+      </div>
+      <dl class="bill">
+        <div class="now"><dt>First month</dt><dd>Free</dd></div>
+        <div><dt>Every month after</dt><dd>{price}</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap more">
+      <h2>Everything is included</h2>
+      <dl>
+        {all.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="wrap faq">
+      <h2>Questions about paying</h2>
+      <div>
+        {priceFaqs.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
