@@ -6,9 +6,8 @@ import moneyPhone from '../assets/money-phone.png'
 import patientTimes from '../assets/patient-times.png'
 import patientVisit from '../assets/patient-visit.png'
 import teeth from '../assets/teeth.png'
-import today from '../assets/today.png'
-import todayPhone from '../assets/today-phone.png'
 import Layout from '../components/Layout.astro'
+import LiveCalendar from '../components/LiveCalendar.astro'
 import Phone from '../components/Phone.astro'
 import Video from '../components/Video.astro'
 import { contactLink, faqs, site } from '../site'
@@ -31,6 +30,9 @@ const more = [
       <a href="#features">Features</a>
       <a href="#questions">Questions</a>
     </nav>
+    <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.5A8.3 8.3 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z" /><g class="sun"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></svg>
+    </button>
     <a class="btn small" href={contactLink}>Book a demo</a>
   </header>
 
@@ -38,18 +40,13 @@ const more = [
     <section class="wrap hero">
       <div class="lead">
         <h1>Dental clinic software that won't <span class="keep">double-book</span> a&nbsp;chair</h1>
-        <div>
-          <p>Appointments, treatments and payments in one place. Made for clinics in Pakistan, on the phone or computer you already have.</p>
-          <div class="actions">
-            <a class="btn" href={contactLink}>Book a demo</a>
-            <a class="btn plain" href={site.loom.id ? '#video' : '#features'}>{site.loom.id ? 'Watch the video' : 'See how it works'}</a>
-          </div>
+        <p>Appointments, treatments and payments in one place. Made for clinics in Pakistan, on the phone or computer you already have.</p>
+        <div class="actions">
+          <a class="btn" href={contactLink}>Book a demo</a>
+          <a class="btn plain" href={site.loom.id ? '#video' : '#features'}>{site.loom.id ? 'Watch the video' : 'See how it works'}</a>
         </div>
       </div>
-      <div class="stage">
-        <Image class="screen" src={today} alt="Today screen: visits laid out by chair and time, with three patients to remind for tomorrow" widths={[640, 960, 1280, 1920, 2560]} sizes="(min-width: 1180px) 1040px, 92vw" loading="eager" fetchpriority="high" />
-        <Phone src={todayPhone} alt="The same day shown as a list on a phone" class="over" eager />
-      </div>
+      <LiveCalendar />
     </section>
 
     {site.loom.id && <Video />}
@@ -81,7 +78,7 @@ const more = [
           <h2>Know where every rupee went</h2>
           <p>Take payment in parts, by cash, card, bank or mobile wallet. See who still owes you without opening a register.</p>
         </div>
-        <Image class="screen" src={money} alt="Money screen: today's payments, expenses and what is left after expenses" widths={[640, 960, 1280, 1920]} sizes="(min-width: 1180px) 1100px, 92vw" />
+        <Image class="screen" src={money} alt="Money screen: today's payments, expenses and what is left after expenses" widths={[640, 960, 1280, 1920]} sizes="(min-width: 1280px) 1200px, 92vw" />
         <Phone src={moneyPhone} alt="Money screen on a phone: today's payments and what is left after expenses" class="small-only" />
         <ul class="points">
           <li><strong>Payments can't be deleted.</strong> A mistake is cancelled with a reason, and everyone can still see it happened.</li>
@@ -135,3 +132,17 @@ const more = [
     <span>Names in the pictures are made up.</span>
   </footer>
 </Layout>
+<script>
+  const button = document.querySelector('.theme')!
+  const show = () => button.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')))
+  show()
+  button.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark')
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light')
+    } catch {
+      // Storage is blocked: the choice lasts until the page is closed.
+    }
+    show()
+  })
+</script>

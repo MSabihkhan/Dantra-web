@@ -1,0 +1,116 @@
+---
+// A small working picture of the Today screen. Without scripts, or with reduced motion, it shows the finished day.
+type Status = 'booked' | 'arrived' | 'done' | 'clash'
+interface Place { chair: number; at: number; status: Status }
+const visits = [
+  { id: 'usman', name: 'Usman Tariq', what: 'Root canal', hours: 1 },
+  { id: 'faisal', name: 'Faisal Butt', what: 'Checkup', hours: 1 },
+  { id: 'imran', name: 'Imran Ali', what: 'Crown', hours: 1 },
+  { id: 'hira', name: 'Hira Aslam', what: 'Filling', hours: 1 },
+  { id: 'bilal', name: 'Bilal Ahmed', what: 'Braces', hours: 1.5 },
+  { id: 'ayesha', name: 'Ayesha Noor', what: 'Cleaning', hours: 1 },
+]
+const put = (chair: number, at: number, status: Status = 'booked'): Place => ({ chair, at, status })
+const steps: { note: string; tone?: 'bad' | 'good'; set: Record<string, Place> }[] = [
+  { note: 'Usman Tariq booked, 10:00', set: { usman: put(0, 0) } },
+  { note: 'Faisal Butt booked, 10:30', set: { faisal: put(1, 0.5) } },
+  { note: 'Imran Ali booked, 11:00', set: { imran: put(2, 1) } },
+  { note: 'Usman Tariq has arrived', set: { usman: put(0, 0, 'arrived') } },
+  { note: 'Hira Aslam booked, 12:00', set: { hira: put(0, 2) } },
+  { note: 'Bilal Ahmed booked, 12:00', set: { bilal: put(1, 2) } },
+  { note: 'Chair 2 is already taken at 12:00', tone: 'bad', set: { ayesha: put(1, 2, 'clash') } },
+  { note: 'Moved to the next free chair', tone: 'good', set: { ayesha: put(2, 2.5) } },
+  { note: 'Usman Tariq is done', set: { usman: put(0, 0, 'done'), faisal: put(1, 0.5, 'arrived') } },
+  { note: 'Hira moved this visit online, to 1:30', tone: 'good', set: { hira: put(0, 3.5) } },
+  { note: 'The day is full, with no double bookings', tone: 'good', set: { faisal: put(1, 0.5, 'done'), imran: put(2, 1, 'arrived') } },
+]
+const last: Record<string, Place> = Object.assign({}, ...steps.map((step) => step.set))
+const words: Record<Status, string> = { booked: 'Booked', arrived: 'Arrived', done: 'Done', clash: 'Taken' }
+---
+<div class="cal" data-steps={JSON.stringify(steps)} data-words={JSON.stringify(words)}>
+  <div role="img" aria-label="A clinic day filling up by itself: visits are booked into three chairs, a double booking is refused and moved to a free chair, and a patient moves their own visit.">
+    <div class="cal-top"><b>Today</b><span data-count>{visits.length} visits</span></div>
+    <div class="cal-chairs"><span></span><span>Chair 1</span><span>Chair 2</span><span>Chair 3</span></div>
+    <div class="cal-body">
+      <div class="cal-hours">{['10 AM', '11 AM', '12 PM', '1 PM', '2 PM'].map((h) => <span>{h}</span>)}</div>
+      <div class="cal-grid">
+        {visits.map(({ id, name, what, hours }) => (
+          <div class="visit" data-id={id} data-status={last[id].status} style={`--c:${last[id].chair};--t:${last[id].at};--h:${hours}`}>
+            <div><b>{name}</b><span>{what}</span><em>{words[last[id].status]}</em></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="cal-foot"><span class="note" data-tone="good" aria-hidden="true">{steps.at(-1)!.note}</span><button type="button" hidden>Pause</button></div>
+</div>
+<script>
+  type Place = { chair: number; at: number; status: string }
+  type Step = { note: string; tone?: string; set: Record<string, Place> }
+  const cal = document.querySelector<HTMLElement>('.cal')!
+  const steps: Step[] = JSON.parse(cal.dataset.steps!)
+  const words: Record<string, string> = JSON.parse(cal.dataset.words!)
+  const visits = [...cal.querySelectorAll<HTMLElement>('.visit')]
+  const note = cal.querySelector<HTMLElement>('.note')!
+  const count = cal.querySelector<HTMLElement>('[data-count]')!
+  const button = cal.querySelector('button')!
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let next = 0
+    let paused = false
+    let seen = false
+    let timer = 0
+
+    const clear = () => {
+      visits.forEach((v) => v.classList.add('off'))
+      count.textContent = '0 visits'
+      note.textContent = 'A new day starts'
+      note.dataset.tone = ''
+      next = 0
+    }
+    const tick = () => {
+      if (next === steps.length) {
+        clear()
+        timer = window.setTimeout(tick, 900)
+        return
+      }
+      const step = steps[next++]
+      for (const [id, place] of Object.entries(step.set)) {
+        const visit = visits.find((v) => v.dataset.id === id)!
+        const fresh = visit.classList.contains('off')
+        if (fresh) visit.style.transition = 'none' // appear in place, do not fly in from the last round
+        visit.style.setProperty('--c', String(place.chair))
+        visit.style.setProperty('--t', String(place.at))
+        if (fresh) {
+          void visit.offsetWidth
+          visit.style.transition = ''
+        }
+        visit.dataset.status = place.status
+        visit.querySelector('em')!.textContent = words[place.status]
+        visit.classList.remove('off')
+      }
+      const booked = visits.filter((v) => !v.classList.contains('off') && v.dataset.status !== 'clash').length
+      count.textContent = booked === 1 ? '1 visit' : `${booked} visits`
+      note.textContent = step.note
+      note.dataset.tone = step.tone ?? ''
+      timer = window.setTimeout(tick, next === steps.length ? 4500 : step.tone ? 1900 : 1050)
+    }
+    const update = () => {
+      clearTimeout(timer)
+      if (!paused && seen && !document.hidden) timer = window.setTimeout(tick, 500)
+    }
+
+    clear()
+    button.hidden = false
+    button.addEventListener('click', () => {
+      paused = !paused
+      button.textContent = paused ? 'Play' : 'Pause'
+      update()
+    })
+    document.addEventListener('visibilitychange', update)
+    new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting
+      update()
+    }, { threshold: 0.2 }).observe(cal)
+  }
+</script>
