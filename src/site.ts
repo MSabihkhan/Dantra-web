@@ -6,7 +6,7 @@ export const site = {
   url: 'https://dantra-delta.vercel.app',
   /** Digits only, with country code, for example '923001234567'. */
   whatsapp: '',
-  email: '',
+  email: 'mailmsabih@gmail.com',
   /** From the Loom share link: loom.com/share/THIS_PART. The video section appears when this is filled in. */
   loom: { id: '', uploaded: '2026-12-25' },
   title: 'Dental Clinic Software in Pakistan',
