@@ -19,8 +19,11 @@ Until 2 and 3 are filled in, the page tells search engines not to list it.
 
 After it is live, add the address in Google Search Console and submit `/sitemap.xml`.
 
+## The product video
+`public/video/` has the film, its first picture and its captions. The project that makes it is kept in the `video` folder of the main app.
+
 ## Adding the Loom video
-Paste the ID from the share link (`loom.com/share/THIS_PART`) into `loom.id` and set the upload date. The video section, menu link and search data appear by themselves. Loom loads only when someone presses play.
+Paste the ID from the share link (`loom.com/share/THIS_PART`) into `loom.id` and set the upload date. The tour appears under the product video, and its search data is added by itself. Loom loads only when someone presses play.
 
 ## Pictures
 `src/assets/` holds real screens of the app with made-up patients. `public/og.png` is the picture shown when the link is shared. It does not contain the name.

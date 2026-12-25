@@ -26,7 +26,7 @@ const more = [
   <header class="wrap top">
     <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{site.name}</a>
     <nav aria-label="Main">
-      {site.loom.id && <a href="#video">Video</a>}
+      <a href="#video">Video</a>
       <a href="#features">Features</a>
       <a href="#questions">Questions</a>
     </nav>
@@ -43,13 +43,13 @@ const more = [
         <p>Appointments, treatments and payments in one place. Made for clinics in Pakistan, on the phone or computer you already have.</p>
         <div class="actions">
           <a class="btn" href={contactLink}>Book a demo</a>
-          <a class="btn plain" href={site.loom.id ? '#video' : '#features'}>{site.loom.id ? 'Watch the video' : 'See how it works'}</a>
+          <a class="btn plain" href="#video">Watch the video</a>
         </div>
       </div>
       <LiveCalendar />
     </section>
 
-    {site.loom.id && <Video />}
+    <Video />
 
     <div id="features">
       <section class="wrap row">

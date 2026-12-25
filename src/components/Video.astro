@@ -1,25 +1,47 @@
 ---
-import { Image } from 'astro:assets'
-import poster from '../assets/today.png'
 import { site } from '../site'
 ---
 <section id="video" class="wrap video">
-  <h2>See a full clinic day</h2>
-  <div class="player" data-loom={site.loom.id}>
-    <Image src={poster} alt="" widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 94vw" />
-    <button type="button" class="btn lime"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Play the video</button>
+  <h2>See it in 40 seconds</h2>
+  <div class="player">
+    <video controls playsinline preload="none" poster="/video/dantra-reveal.jpg" width="1920" height="1080" aria-label={`${site.name} product video`}>
+      <source src="/video/dantra-reveal.mp4" type="video/mp4" />
+      <track kind="captions" src="/video/dantra-reveal.vtt" srclang="en" label="English" />
+    </video>
+    <button type="button" class="btn lime" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Play the video</button>
   </div>
+  {site.loom.id && (
+    <div class="player" data-loom={site.loom.id}>
+      <button type="button" class="btn lime"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Take the full tour</button>
+    </div>
+  )}
 </section>
 <script>
-  // Loom loads only after a click, so the page stays fast.
-  const player = document.querySelector<HTMLElement>('.player')!
-  player.querySelector('button')!.addEventListener('click', () => {
+  // Without scripts the browser's own play button is there. Videos load only when someone presses play.
+  const video = document.querySelector<HTMLVideoElement>('.player video')!
+  const play = video.parentElement!.querySelector('button')!
+  video.controls = false
+  play.hidden = false
+  const start = () => {
+    void video.play()
+    video.focus()
+  }
+  play.addEventListener('click', start)
+  video.addEventListener('click', start, { once: true }) // the picture itself, before the controls show
+  video.addEventListener('play', () => {
+    video.removeEventListener('click', start)
+    video.controls = true
+    play.hidden = true
+  })
+
+  const loom = document.querySelector<HTMLElement>('[data-loom]')
+  loom?.querySelector('button')!.addEventListener('click', () => {
     const frame = document.createElement('iframe')
-    frame.src = `https://www.loom.com/embed/${player.dataset.loom}?autoplay=1&hide_owner=true&hide_share=true`
-    frame.title = 'Product video'
+    frame.src = `https://www.loom.com/embed/${loom.dataset.loom}?autoplay=1&hide_owner=true&hide_share=true`
+    frame.title = 'Product tour'
     frame.allow = 'autoplay; fullscreen'
     frame.allowFullscreen = true
-    player.replaceChildren(frame)
+    loom.replaceChildren(frame)
     frame.focus()
   })
 </script>

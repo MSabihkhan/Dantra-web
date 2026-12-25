@@ -12,6 +12,7 @@ const schema = home && {
     { '@type': 'WebSite', '@id': `${home}#site`, name: site.name, url: home, inLanguage: 'en-PK', publisher: { '@id': `${home}#org` } },
     { '@type': 'SoftwareApplication', name: site.name, description: site.description, url: home, image: picture, applicationCategory: 'BusinessApplication', operatingSystem: 'Any, in a web browser', publisher: { '@id': `${home}#org` } },
     { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ...(site.url ? [{ '@type': 'VideoObject', name: `${site.name} in 40 seconds`, description: site.description, thumbnailUrl: `${site.url}/video/dantra-reveal.jpg`, uploadDate: '2026-12-25', duration: 'PT41S', contentUrl: `${site.url}/video/dantra-reveal.mp4` }] : []),
     ...(site.loom.id ? [{ '@type': 'VideoObject', name: `${site.name}: a full clinic day`, description: site.description, thumbnailUrl: picture, uploadDate: site.loom.uploaded, embedUrl: `https://www.loom.com/embed/${site.loom.id}` }] : []),
   ],
 }
