@@ -1,15 +1,11 @@
 ---
+import Player from './Player.astro'
 import { site } from '../site'
 ---
 <section id="video" class="wrap video">
   <h2>See it in 40 seconds</h2>
-  <div class="player">
-    <video controls playsinline preload="none" poster="/video/dantra-reveal.jpg" width="1920" height="1080" aria-label={`${site.name} product video`}>
-      <source src="/video/dantra-reveal.mp4" type="video/mp4" />
-      <track kind="captions" src="/video/dantra-reveal.vtt" srclang="en" label="English" />
-    </video>
-    <button type="button" class="btn lime" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Play the video</button>
-  </div>
+  <Player file="dantra-reveal" label={`${site.name} product video`} play="Play the video" />
+  <p class="help">Want to see every step? <a href="/learn">Watch the full walkthrough</a></p>
   {site.loom.id && (
     <div class="player" data-loom={site.loom.id}>
       <button type="button" class="btn lime"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Take the full tour</button>
@@ -17,23 +13,6 @@ import { site } from '../site'
   )}
 </section>
 <script>
-  // Without scripts the browser's own play button is there. Videos load only when someone presses play.
-  const video = document.querySelector<HTMLVideoElement>('.player video')!
-  const play = video.parentElement!.querySelector('button')!
-  video.controls = false
-  play.hidden = false
-  const start = () => {
-    void video.play()
-    video.focus()
-  }
-  play.addEventListener('click', start)
-  video.addEventListener('click', start, { once: true }) // the picture itself, before the controls show
-  video.addEventListener('play', () => {
-    video.removeEventListener('click', start)
-    video.controls = true
-    play.hidden = true
-  })
-
   const loom = document.querySelector<HTMLElement>('[data-loom]')
   loom?.querySelector('button')!.addEventListener('click', () => {
     const frame = document.createElement('iframe')

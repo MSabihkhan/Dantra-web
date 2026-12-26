@@ -1,0 +1,82 @@
+---
+import chapters from '../chapters.json'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Layout from '../components/Layout.astro'
+import Player from '../components/Player.astro'
+import { contactLink, signupLink, site } from '../site'
+
+const { length, parts } = chapters
+/** What each part of the video shows, in short, for reading instead of watching. Same order as the video. */
+const text = [
+  ['It works on a phone or a computer. The buttons are the same.'],
+  ['Create your clinic with your name, phone and email.', 'Add your address and chairs.', 'Give each person their own login.', 'Choose your days, hours and prices.'],
+  ['Open Today to see every visit in order.', 'Look at the top for what needs you.', 'Tap My visits to see only your own patients.'],
+  ['Tap New, then find or add the patient.', 'Choose the problem, the dentist and a time.', 'Tap Confirm booking. If the dentist is busy, pick one of the next free times.'],
+  ['Tap Arrived when the patient comes.', 'Open the visit and write a note.', 'Tap Done. For someone with no appointment, tap Walk-in.'],
+  ['On the patient page, tap Teeth and mark what you found.', 'Open Treatments and add the work.', 'See how many visits are left and what is still to pay.'],
+  ['On the patient page, open Bill and tap Take payment.', 'Write the amount and choose how they paid.', 'Open Money for the day, for who owes you, and to close the cash drawer.'],
+  ['On Today, open the reminder list for tomorrow and tap WhatsApp.', 'Send a patient their private link, so they can move their own visit.', 'Open More, then Follow-ups, to see who to call.'],
+  ['For the morning email, open Settings, then Staff, and add each dentist\'s email. Then tell us, and we switch it on.', 'Open Reports to see income, expenses and profit.'],
+  ['Book your next patient. That is the best way to learn.'],
+]
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const title = `How to use ${site.name}: the video walkthrough`
+const description = `Learn ${site.name} in ${Math.round(length / 60)} minutes. Set up your clinic, book a patient, take a payment and close the day, one step at a time.`
+const film = {
+  '@type': 'VideoObject', name: `How to use ${site.name}`, description, uploadDate: '2026-12-26', duration: `PT${Math.floor(length / 60)}M${Math.floor(length % 60)}S`,
+  thumbnailUrl: `${site.url}/video/dantra-walkthrough.jpg`, contentUrl: `${site.url}/video/dantra-walkthrough.mp4`,
+  hasPart: parts.map((p, i) => ({ '@type': 'Clip', name: p.title, startOffset: Math.round(p.at), endOffset: Math.round(parts[i + 1]?.at ?? length), url: `${site.url}/learn#t=${Math.round(p.at)}` })),
+}
+---
+<Layout title={title} description={description} path="/learn" questions={[]} film={film}>
+  <Header />
+  <main id="main">
+    <section class="wrap learn">
+      <h1>Learn {site.name} in {Math.round(length / 60)} minutes</h1>
+      <p>Watch it once with your staff. Later, tap the part you need.</p>
+      <Player file="dantra-walkthrough" label={`How to use ${site.name}, with captions`} play="Play the walkthrough" />
+      <ol class="parts">
+        {parts.map((part, i) => (
+          <li>
+            <h2><a href={`#t=${Math.floor(part.at)}`} data-at={part.at}><time>{clock(part.at)}</time>{part.title}</a></h2>
+            <ul>{text[i].map((line) => <li>{line}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="wrap">
+      <div class="end">
+        <h2>Stuck on something?</h2>
+        <div>
+          <p>Write to us and say what you were trying to do. We will show you.</p>
+          <div class="actions">
+            <a class="btn lime" href={contactLink}>Ask for help</a>
+            <a class="btn ghost" href={signupLink}>Start my free month</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.player video')!
+  const go = (at: number) => {
+    const jump = () => {
+      video.currentTime = at
+    }
+    if (video.readyState) jump()
+    else video.addEventListener('loadedmetadata', jump, { once: true })
+    void video.play().catch(() => {}) // a shared link can't start sound by itself: the play button stays
+    video.parentElement!.scrollIntoView({ block: 'center' })
+  }
+  for (const link of document.querySelectorAll<HTMLElement>('[data-at]'))
+    link.addEventListener('click', (event) => {
+      event.preventDefault()
+      history.replaceState(null, '', link.getAttribute('href'))
+      go(Number(link.dataset.at) + 0.05)
+    })
+  const asked = Number(new URLSearchParams(location.hash.slice(1)).get('t'))
+  if (asked) go(asked)
+</script>

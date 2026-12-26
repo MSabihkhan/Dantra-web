@@ -1,0 +1,41 @@
+---
+import { site } from '../site'
+const start = { missed: 4, fee: 3000 }
+---
+<section class="wrap lost" data-price={site.price}>
+  <div class="text">
+    <h2>What do empty chairs cost you?</h2>
+    <p>A patient forgets. The chair is empty, but the rent and the salaries are not. Put in your own numbers.</p>
+  </div>
+  <div class="sum">
+    <label for="missed">Visits missed in a week <output for="missed" data-missed>{start.missed}</output></label>
+    <input id="missed" type="range" min="1" max="20" value={start.missed} />
+    <label for="fee">What one visit brings in <output for="fee" data-fee>Rs 3,000</output></label>
+    <input id="fee" type="range" min="500" max="15000" step="500" value={start.fee} />
+    <p class="total"><span>You lose about</span><b data-total aria-live="polite">Rs 52,000</b><span>every month</span></p>
+    <p class="fine" data-back>Bring back just 2 of those visits and Dantra has paid for its month.</p>
+  </div>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>('.lost')!
+  const missed = box.querySelector<HTMLInputElement>('#missed')!
+  const fee = box.querySelector<HTMLInputElement>('#fee')!
+  const put = (name: string, text: string) => (box.querySelector(`[data-${name}]`)!.textContent = text)
+  const rupees = (n: number) => `Rs ${n.toLocaleString('en-US')}`
+  const show = () => {
+    const visits = Number(missed.value)
+    const each = Number(fee.value)
+    const need = Math.ceil(Number(box.dataset.price) / each)
+    const month = (visits * 52) / 12
+    put('missed', String(visits))
+    put('fee', rupees(each))
+    put('total', rupees(Math.round((month * each) / 1000) * 1000))
+    put('back', need > month
+      ? 'You lose very little. Dantra would still save you time, but not pay for itself with missed visits alone.'
+      : `Bring back just ${need} of those visits and Dantra has paid for its month.`)
+    for (const input of [missed, fee]) input.style.setProperty('--at', `${((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100}%`)
+  }
+  missed.addEventListener('input', show)
+  fee.addEventListener('input', show)
+  show()
+</script>

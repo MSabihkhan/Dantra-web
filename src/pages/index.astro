@@ -9,26 +9,45 @@ import teeth from '../assets/teeth.png'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import Layout from '../components/Layout.astro'
+import EmptyChair from '../components/EmptyChair.astro'
 import LiveCalendar from '../components/LiveCalendar.astro'
+import MorningEmail from '../components/MorningEmail.astro'
 import Phone from '../components/Phone.astro'
 import Video from '../components/Video.astro'
-import { contactLink, faqs, more, price, signupLink, site } from '../site'
+import { contactLink, faqs, fears, more, price, signupLink, site, steps } from '../site'
 ---
 <Layout>
   <Header />
 
   <main id="main">
-    <section class="wrap hero">
-      <div class="lead">
-        <h1>Dental clinic software that won't <span class="keep">double-book</span> a&nbsp;chair</h1>
-        <p>Appointments, treatments and payments in one place. Made for clinics in Pakistan, on the phone or computer you already have.</p>
-        <div class="actions">
-          <a class="btn" href={signupLink}>Start free</a>
-          <a class="btn plain" href={contactLink}>Book a demo</a>
+    <section class="hero-back">
+      <div class="wrap hero">
+        <div class="lead">
+          <h1>Run your dental clinic from the phone in your pocket</h1>
+          <p>Every chair, every visit and every rupee on one screen. No register, no double bookings, and nothing new to buy.</p>
+          <div class="actions">
+            <a class="btn" href={signupLink}>Start my free month</a>
+            <a class="btn plain" href={contactLink}>Book a demo</a>
+          </div>
+          <p class="fine">No card needed. After the first month, <a href="/pricing">{price} a month</a> for the whole clinic.</p>
         </div>
-        <p class="fine">First month free, then <a href="/pricing">{price} a month</a>.</p>
+        <div class="stage">
+          <LiveCalendar />
+          <Phone src={moneyPhone} alt="The same clinic on a phone: money received today, spent, and what is left" eager />
+        </div>
       </div>
-      <LiveCalendar />
+    </section>
+
+    <EmptyChair />
+
+    <section id="easy" class="wrap easy">
+      <div class="text">
+        <h2>If your staff can use WhatsApp, they can use this</h2>
+        <p>Dantra was made for a phone first. Big buttons, plain words, one thing at a time.</p>
+      </div>
+      <dl class="fears">
+        {fears.map(([fear, answer]) => <div><dt>{fear}</dt><dd>{answer}</dd></div>)}
+      </dl>
     </section>
 
     <Video />
@@ -37,7 +56,7 @@ import { contactLink, faqs, more, price, signupLink, site } from '../site'
       <section class="wrap row">
         <div class="text">
           <h2>Two patients at <span class="keep">6 o'clock?</span> It says no.</h2>
-          <p>A chair or a patient can never be booked twice for the same time. If the dentist is busy, you see it straight away, with the next free times ready to tap.</p>
+          <p>You never again have to tell a patient in the waiting room that their chair is taken. Dantra refuses the second booking and offers the next free times, ready to tap.</p>
           <p>Real emergency? Book it anyway and write why. The reason is saved.</p>
         </div>
         <Phone src={clash} alt="Booking screen saying the dentist is already busy, with the next free times below" />
@@ -45,8 +64,9 @@ import { contactLink, faqs, more, price, signupLink, site } from '../site'
 
       <section class="wrap row flip">
         <div class="text">
-          <h2>Patients move their own visit</h2>
-          <p>Send each patient a private link on WhatsApp. No app, no password. They see only the times that are really free and pick one.</p>
+          <h2>Fewer calls. Fewer empty chairs.</h2>
+          <p>A patient who can't come often just doesn't come. Send them a private link on WhatsApp and they can move the visit themselves, to a time that is really free. No app, no password.</p>
+          <p>For tomorrow's patients, the reminder is already written. Your staff tap once and press send.</p>
           <p>You set the limit. For example, no changes in the last 24 hours before a visit. Or make them ask first, and your desk says yes or no.</p>
         </div>
         <div class="pair">
@@ -58,7 +78,7 @@ import { contactLink, faqs, more, price, signupLink, site } from '../site'
       <section class="wrap money">
         <div class="text">
           <h2>Know where every rupee went</h2>
-          <p>Take payment in parts, by cash, card, bank or mobile wallet. See who still owes you without opening a register.</p>
+          <p>You are treating patients. You can't also watch the cash drawer. See what came in, what went out and who still owes you, even from home.</p>
         </div>
         <Image class="screen" src={money} alt="Money screen: today's payments, expenses and what is left after expenses" widths={[640, 960, 1280, 1920]} sizes="(min-width: 1280px) 1200px, 92vw" />
         <Phone src={moneyPhone} alt="Money screen on a phone: today's payments and what is left after expenses" class="small-only" />
@@ -70,8 +90,8 @@ import { contactLink, faqs, more, price, signupLink, site } from '../site'
 
       <section class="wrap row">
         <div class="text">
-          <h2>Checkup first, then the plan</h2>
-          <p>Every patient follows the same clear path, so nobody loses track between visits.</p>
+          <h2>No treatment plan gets forgotten</h2>
+          <p>A root canal that stops at visit two is bad for the patient and unpaid work for you. Every patient follows one clear path.</p>
           <ol class="path">
             <li><strong>Checkup.</strong> The dentist taps a tooth and notes what they found.</li>
             <li><strong>Plan.</strong> Treatments are added with a price and number of visits.</li>
@@ -82,6 +102,16 @@ import { contactLink, faqs, more, price, signupLink, site } from '../site'
         <Phone src={teeth} alt="Tooth chart on a phone, with a button for each tooth" />
       </section>
 
+      <section class="wrap row flip">
+        <div class="text">
+          <h2>Know your day before you leave home</h2>
+          <p>One hour before work starts, each dentist gets an email with today's visits: the time, the patient, the treatment and the chair.</p>
+          <p>It also shows who has not confirmed yet, so your desk can call them first. No visits today? It tells you that too.</p>
+          <p>Add your email in Settings and tell us. We switch it on for your clinic.</p>
+        </div>
+        <MorningEmail />
+      </section>
+
       <section class="wrap more">
         <h2>The rest of the clinic, too</h2>
         <dl>
@@ -89,6 +119,14 @@ import { contactLink, faqs, more, price, signupLink, site } from '../site'
         </dl>
       </section>
     </div>
+
+    <section id="start" class="wrap begin">
+      <h2>Working today, not next month</h2>
+      <ol>
+        {steps.map(([name, text]) => <li><strong>{name}</strong><p>{text}</p></li>)}
+      </ol>
+      <p class="help"><a href="/learn">Watch the walkthrough</a> with your staff. Or we can set up your dentists, hours and prices together with you. <a href={contactLink}>Ask us to help</a></p>
+    </section>
 
     <section id="questions" class="wrap faq">
       <h2>Questions clinics ask</h2>
@@ -99,11 +137,11 @@ import { contactLink, faqs, more, price, signupLink, site } from '../site'
 
     <section id="demo" class="wrap">
       <div class="end">
-        <h2>Try it in your clinic</h2>
+        <h2>Use it for a month. Then decide.</h2>
         <div>
-          <p>We are starting with a small group of clinics. We show you the system, set it up with your dentists, hours and prices, and listen to what you need.</p>
+          <p>Run it next to your register if you like. If it doesn't help, stop, and pay nothing. We never ask for a card.</p>
           <div class="actions">
-            <a class="btn lime" href={signupLink}>Start free</a>
+            <a class="btn lime" href={signupLink}>Start my free month</a>
             <a class="btn ghost" href={contactLink}>{site.whatsapp ? 'Message us on WhatsApp' : 'Book a demo'}</a>
           </div>
           {import.meta.env.DEV && contactLink === '#demo' && <p><b>Only you see this:</b> add your WhatsApp number or email in src/site.ts.</p>}

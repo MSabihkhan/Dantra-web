@@ -1,0 +1,30 @@
+---
+interface Props { file: string; label: string; play: string }
+const { file, label, play } = Astro.props
+---
+<div class="player">
+  <video controls playsinline preload="none" poster={`/video/${file}.jpg`} width="1920" height="1080" aria-label={label}>
+    <source src={`/video/${file}.mp4`} type="video/mp4" />
+    <track kind="captions" src={`/video/${file}.vtt`} srclang="en" label="English" />
+  </video>
+  <button type="button" class="btn lime" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>{play}</button>
+</div>
+<script>
+  // Without scripts the browser's own play button is there. Videos load only when someone presses play.
+  for (const video of document.querySelectorAll<HTMLVideoElement>('.player video')) {
+    const play = video.parentElement!.querySelector('button')!
+    video.controls = false
+    play.hidden = false
+    const start = () => {
+      void video.play()
+      video.focus()
+    }
+    play.addEventListener('click', start)
+    video.addEventListener('click', start, { once: true }) // the picture itself, before the controls show
+    video.addEventListener('play', () => {
+      video.removeEventListener('click', start)
+      video.controls = true
+      play.hidden = true
+    })
+  }
+</script>

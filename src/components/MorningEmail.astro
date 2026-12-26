@@ -1,0 +1,15 @@
+---
+const visits = [
+  ['10:00 AM', 'Imran Ali', 'Root canal 36', 'Chair 1'],
+  ['11:00 AM', 'Ayesha Noor', 'Checkup', 'Chair 1, not confirmed'],
+  ['12:00 PM', 'Bilal Ahmed', 'Scaling and polishing', 'Chair 2'],
+  ['1:00 PM', 'Hira Aslam', 'Zirconia crown 46', 'Chair 1'],
+]
+---
+<figure class="mail" aria-label="Example of the morning email">
+  <figcaption><b>Today: 4 visits, first at 10:00 AM</b><span>9:00 AM</span></figcaption>
+  <p>Good morning Dr Sadia Karim. 1 not confirmed yet.</p>
+  <ul>
+    {visits.map(([time, name, work, place]) => <li><time>{time}</time><div><b>{name}</b><span>{work}</span><span>{place}</span></div></li>)}
+  </ul>
+</figure>
